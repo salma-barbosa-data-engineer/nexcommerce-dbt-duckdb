@@ -1,0 +1,13 @@
+[sqlfluff]
+templater = dbt
+dialect = duckdb
+max_line_length = 120
+# ST06 (ordem das colunas no select) é opinativa; mantemos a ordem de negócio
+exclude_rules = ST06
+
+[sqlfluff:templater:dbt]
+project_dir = .
+profiles_dir = .
+
+[sqlfluff:rules:capitalisation.keywords]
+capitalisation_policy = lower

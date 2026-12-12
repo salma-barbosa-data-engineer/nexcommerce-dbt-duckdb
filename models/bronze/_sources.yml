@@ -1,0 +1,16 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Dados como chegaram do Postgres de origem (tudo em texto), carregados por ingestion/ingest_raw.py.
+    schema: raw
+    tables:
+      - name: customers
+      - name: sellers
+      - name: products
+      - name: product_category_translation
+      - name: orders
+      - name: order_items
+      - name: order_payments
+      - name: order_reviews
+      - name: geolocation

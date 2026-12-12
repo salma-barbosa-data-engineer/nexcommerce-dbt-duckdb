@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: fct_orders
+    description: Fato de pedidos da NexCommerce. Grão = um pedido.
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+      - name: customer_unique_id
+        data_tests:
+          - not_null
+      - name: gross_amount
+        description: Valor dos itens + frete.
+
+  - name: dim_customers
+    description: Dimensão de clientes. Grão = uma pessoa (customer_unique_id). Considera só pedidos não cancelados.
+    columns:
+      - name: customer_unique_id
+        data_tests: [unique, not_null]
+      - name: lifetime_value
+        description: Total pago pelo cliente em todos os pedidos válidos.

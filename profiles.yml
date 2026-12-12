@@ -1,0 +1,9 @@
+# Conexão do dbt com o data warehouse local (DuckDB). Sem senha: é um arquivo.
+nexcommerce:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('DUCKDB_PATH', 'nexcommerce.duckdb') }}"
+      schema: main
+      threads: 4

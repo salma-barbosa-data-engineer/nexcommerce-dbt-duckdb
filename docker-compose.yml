@@ -1,0 +1,21 @@
+# Banco de ORIGEM da NexCommerce (simula o sistema transacional, papel do Oracle no trabalho real)
+services:
+  postgres:
+    image: postgres:17
+    container_name: nexcommerce-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-nexcommerce}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-nexcommerce}
+      POSTGRES_DB: ${POSTGRES_DB:-nexcommerce}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-nexcommerce} -d ${POSTGRES_DB:-nexcommerce}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata:

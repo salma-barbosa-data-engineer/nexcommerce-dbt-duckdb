@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: slv_orders
+    description: Um registro por pedido, com itens, frete e pagamentos somados e métricas de entrega.
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+      - name: is_late
+        description: Verdadeiro quando a entrega passou da data estimada. Nulo se ainda não foi entregue.
+      - name: delivery_days
+        description: Dias entre a compra e a entrega ao cliente.
+
+  - name: slv_order_items
+    description: Itens de pedido com a categoria do produto traduzida.
+    columns:
+      - name: order_item_key
+        data_tests: [unique, not_null]
+      - name: category_name_en
+        data_tests: [not_null]

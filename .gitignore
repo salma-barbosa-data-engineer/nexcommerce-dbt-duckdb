@@ -1,0 +1,20 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Segredos
+.env
+
+# Dados (baixados do Kaggle, não vão para o GitHub)
+data/
+
+# Data warehouse local
+*.duckdb
+*.duckdb.wal
+
+# dbt
+target/
+dbt_packages/
+logs/
+.user.yml
